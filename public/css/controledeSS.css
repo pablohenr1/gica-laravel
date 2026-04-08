@@ -1,0 +1,689 @@
+:root {
+
+    --bg-maas: #F2ECDE;
+
+    --header-maas: #183B48;
+
+    --laranja-maas: #f97316;
+
+    --card: #ffffff;
+
+    --accent: #2563eb;
+
+    --accent-hover: #1d4ed8;
+
+    --success: #16a34a;
+
+    --border: #e5e7eb;
+
+    --text-main: #1f2937;
+
+    --text-muted: #64748b;
+
+    --font: 'Segoe UI', Roboto, Arial, sans-serif;
+
+}
+
+
+
+
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+
+
+html, body {
+
+    height: 100%;
+
+}
+
+
+
+body {
+
+    margin: 0;
+
+    background-color: var(--header-maas);
+
+    font-family: var(--font);
+
+    color: var(--text-main);
+
+}
+
+
+
+/* Utilitários de Margem e Preenchimento */
+
+.mt-15 {
+
+    margin-top: 15px;
+
+}
+
+
+
+.mt-20 {
+
+    margin-top: 20px;
+
+}
+
+
+
+.p-15 {
+
+    padding: 15px;
+
+}
+
+
+
+.p-20 {
+
+    padding: 20px;
+
+}
+
+
+
+.w-100 {
+
+    width: 100%;
+
+}
+
+
+
+/* Utilitários de Texto e Fundo */
+
+.text-center {
+
+    text-align: center;
+
+}
+
+
+
+.text-muted {
+
+    color: var(--text-muted);
+
+}
+
+
+
+.text-dark {
+
+    color: var(--text-main);
+
+}
+
+
+
+.fw-bold {
+
+    font-weight: bold;
+
+}
+
+
+
+.bg-light {
+
+    background-color: #f8fafc;
+
+}
+
+
+
+.bg-light-gray {
+
+    background-color: #f4f4f4;
+
+}
+
+
+
+.hidden {
+
+    display: none !important;
+
+}
+
+
+
+/* ========================================== */
+
+/* CABEÇALHO DO SISTEMA                       */
+
+/* ========================================== */
+
+.header-maas {
+
+    color: var(--bg-maas);
+
+    padding: 20px 24px;
+
+    background-color: var(--header-maas);
+
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+
+}
+
+
+
+
+
+.btn-header-direito {
+
+    margin-left: auto; 
+
+    padding-right: 20px; 
+
+}
+
+
+
+
+
+.btn-link-os {
+
+    display: inline-block;
+
+    background-color: var(--laranja-maas); 
+
+    color: white;
+
+    text-decoration: none;
+
+    padding: 10px 20px;
+
+    border-radius: 6px;
+
+    font-weight: bold;
+
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+
+    transition: all 0.3s ease;
+
+}
+
+
+
+.btn-link-os:hover {
+
+    background-color: var(--success);
+
+}
+
+.branding {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+}
+
+
+
+.logo {
+
+    width: 5rem;
+
+    height: 2.5rem;
+
+    border-radius: 0.25rem;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    overflow: hidden;
+
+    font-weight: bold;
+
+    font-size: 1.25rem;
+
+}
+
+
+
+.logo-img {
+
+    height: 100%;
+
+    object-fit: cover;
+
+}
+
+
+
+.title {
+
+    font-size: 22px;
+
+    font-weight: 700;
+
+}
+
+
+
+.subtitle {
+
+    opacity: 0.8;
+
+    font-size: 14px;
+
+    margin-top: 2px;
+
+}
+
+
+
+/* ========================================== */
+
+/* ESTRUTURA E GRID GERAL                     */
+
+/* ========================================== */
+
+main {
+
+    max-width: 1100px;
+
+    margin: 0 auto;
+
+    padding: 20px;
+
+
+
+}
+
+/* Cards Base */
+
+.card {
+
+    background-color: #ffffff;
+
+    border: 1px solid var(--border);
+
+    border-radius: 20px;
+
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+    padding: 20px;
+
+    margin-bottom: 10px;
+
+}
+
+
+
+.card h1 {
+
+    margin: 0 0 4px 0;
+
+    font-size: 18px;
+
+    color: rgb(0, 0, 0);
+
+    border-bottom: 2px solid var(--bg-maas);
+
+    padding-bottom: 8px;
+
+}
+
+
+
+.card p.help {
+
+    margin: 4px 0 16px 0;
+
+    color: var(--text-muted);
+
+    font-size: 13px;
+
+}
+
+
+
+/* Grids */
+
+.grid {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 20px;
+
+}
+
+
+
+.col-3 {
+
+    width: calc(33% - 15px);
+
+}
+
+.col-4 {
+
+    width: calc(33.333% - 13.33px);
+
+}
+
+.col-6 {
+
+    width: calc(50% - 10px);
+
+}
+
+.col-7 {
+
+    width: calc(50% - 10px);
+
+}
+
+.col-8 {
+
+    width: calc(66.666% - 6.66px);
+
+}
+
+.col-12 {
+
+    width: 100%;
+
+}
+
+
+
+/* Agrupa inputs e botões na mesma linha */
+
+.inline {
+
+    display: flex;
+
+    align-items: center; /* Mantém o botão alinhado com o input */
+
+    gap: 8px;
+
+    width: 100%;
+
+}
+
+
+
+/* Regra de ouro para o input não quebrar a linha do botão */
+
+.inline input {
+
+    flex: 1;
+
+}
+
+
+
+
+
+/* ========================================== */
+
+/* FORMULÁRIOS E INPUTS                       */
+
+/* ========================================== */
+
+
+
+label {
+
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-weight: 600;
+
+    font-size: 15px;
+
+    color: var(--text-main);
+
+}
+
+
+
+label.req::before {
+
+    content: ' *';
+
+    color: red;
+
+    margin-right: 5px;
+
+}
+
+
+
+input[type="text"],
+
+input[type="number"],
+
+select,
+
+textarea {
+
+    width: 100%;
+
+    padding: 10px;
+
+    border: 1px solid var(--header-maas);
+
+    border-radius: 8px;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    color: #000000;
+
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+}
+
+
+
+input:focus,
+
+select:focus,
+
+textarea:focus {
+
+    outline: none;
+
+    border-color: rgb(0, 4, 255);
+
+    box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.1);
+
+}
+
+
+
+textarea {
+
+    resize: vertical;
+
+    min-height: 80px;
+
+    max-height: 500px;
+
+}
+
+
+
+.readonly-field{
+
+    background-color: #f1f5f9 !important;
+
+    color: #64748b !important;
+
+    cursor: not-allowed;
+
+    font-weight: 500;
+
+}
+
+
+
+/* ========================================== */
+
+/* BOTÕES DE AÇÃO (Padrão do Sistema)         */
+
+/* ========================================== */
+
+
+
+button {
+
+    font-family: inherit;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    font-weight: 500;
+
+    transition: all 0.2s ease;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 16px; 
+
+
+
+}
+
+.btn-success {
+
+    background-color: var(--success);
+
+    color: wheat;
+
+    padding: 10px 16px;
+
+}
+
+
+
+.btn-success:hover{
+
+    background-color: #16a34a;
+
+}
+
+
+
+.btn-primary{
+
+    background-color: var(--accent);
+
+    color: white;
+
+    padding: 10px 16px;
+
+}
+
+
+
+.btn-primary:hover{
+
+    background-color: #16a34a;
+
+}
+
+
+
+.btn-ghost{
+
+    background-color: transparent;
+
+    color: var(--text-muted);
+
+    border: 1px solid var(--border);
+
+    padding: 10px 16px;
+
+}
+
+
+
+.btn-ghost:hover{
+
+    background-color: #f1f5f9;
+
+    color: var(--text-main);
+
+}
+
+
+
+.btn-icon{
+
+    padding: 0;
+
+    width: 40px;
+
+    height: 40px;
+
+    font-size: 20px;
+
+    flex-shrink: 0;
+
+    background-color: #f97316; 
+
+    border-radius: 8px
+
+}
+
+
+
+.btn-icon:hover{
+
+    background-color: #16a34a;
+
+}
+
+
+
+.btn-small{
+
+    padding: 0;
+
+    width: 40px;
+
+    height: 40px;
+
+    font-size: 20px;
+
+    flex-shrink: 0;
+
+    background-color: #183B48;
+
+}
+
+.btn-small:hover{
+
+    background-color: #1d4ed8;
+
+}

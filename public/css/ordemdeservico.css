@@ -1,0 +1,597 @@
+/* ========================================== */
+/* VARIÁVEIS, RESET E UTILITÁRIOS GLOBAIS     */
+/* ========================================== */
+:root {
+    --bg-maas: #F2ECDE;
+    --header-maas: #183B48;
+    --laranja-maas: #f97316;
+    --card: #ffffff;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --success: #16a34a;
+    --border: #e5e7eb;
+    --text-main: #1f2937;
+    --text-muted: #64748b;
+    --font: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--header-maas);
+    font-family: var(--font);
+    color: var(--text-main);
+    overflow-x: hidden; /* Corta vazamentos globais */
+}
+
+/* Utilitários de Margem e Preenchimento */
+.mt-15 { margin-top: 15px; }
+.mt-20 { margin-top: 20px; }
+.p-15 { padding: 15px; }
+.p-20 { padding: 20px; }
+.w-100 { width: 100%; }
+
+/* Utilitários de Texto e Fundo */
+.text-center { text-align: center; }
+.text-muted { color: var(--text-muted); }
+.text-dark { color: var(--text-main); }
+.fw-bold { font-weight: bold; }
+.bg-light { background-color: #f8fafc; }
+.bg-light-gray { background-color: #f4f4f4; }
+.hidden { display: none !important; }
+
+/* ========================================== */
+/* CABEÇALHO DO SISTEMA                       */
+/* ========================================== */
+.header-maas {
+    color: var(--bg-maas);
+    padding: 20px 24px;
+    background-color: var(--header-maas);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-header-direito {
+    margin-left: auto; 
+    padding-right: 20px; 
+}
+
+.btn-link-os {
+    display: inline-block;
+    background-color: var(--laranja-maas); 
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.btn-toggle-large {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    width: 100%;
+    padding: 16px;
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    color: var(--text-main);
+    }
+
+.btn-link-os:hover {
+    background-color: var(--success);
+}
+
+.branding {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo {
+    width: 5rem;
+    height: 2.5rem;
+    border-radius: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-weight: bold;
+    font-size: 1.25rem;
+}
+
+.logo-img {
+    height: 100%;
+    object-fit: cover;
+}
+
+.title {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.subtitle {
+    opacity: 0.8;
+    font-size: 14px;
+    margin-top: 2px;
+}
+
+/* ========================================== */
+/* ESTRUTURA E GRID GERAL                     */
+/* ========================================== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: auto;
+    gap: 24px;
+}
+
+@media (max-width: 1024px) {
+    .layout { grid-template-columns: 1fr; }
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 16px;
+    margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(6, 1fr); }
+}
+
+.col-2 { grid-column: span 2; }
+.col-3 { grid-column: span 3; }
+.col-4 { grid-column: span 4; }
+.col-6 { grid-column: span 6; }
+.col-8 { grid-column: span 8; }
+.col-12 { grid-column: span 12; }
+
+/* Cards Base */
+.card {
+    margin-bottom: 16px;
+    background-color: var(--card);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    padding: 24px;
+    border: 1px solid var(--border);
+}
+
+.card h2 {
+    margin: 0 0 4px 0;
+    font-size: 18px;
+    color: var(--header-maas);
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 8px;
+}
+
+.card p.help {
+    margin: 4px 0 16px 0;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* Formulários Base */
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 6px;
+}
+
+.req::after {
+    content: ' *';
+    color: #ef4444;
+    font-weight: 700;
+}
+
+input[type="text"], 
+input[type="datetime-local"], 
+input[type="number"], 
+select, 
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #fff;
+    outline: none;
+    transition: 0.2s;
+    font-size: 14px;
+    font-family: var(--font);
+}
+
+/* =========================================================
+   ESTILO DO CHECKBOX CUSTOMIZADO (DANO SEVERO)
+   ========================================================= */
+
+/* Alinhamento perfeito do grupo (caixinha + texto) */
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Espaço entre a caixa e o texto */
+    margin-top: 10px;
+}
+
+/* 1. Esconde o quadrado padrão feio do navegador */
+.custom-checkbox {
+    appearance: none; /* Tira o estilo nativo */
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    border: 2px solid #cbd5e1; /* Borda cinza suave */
+    border-radius: 6px; /* Cantos arredondados modernos */
+    background-color: #ffffff;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease-in-out;
+    margin: 0; /* Remove margens padrão */
+}
+
+/* 2. Efeito ao passar o mouse por cima (Hover) */
+.custom-checkbox:hover {
+    border-color: #ef4444; /* Borda fica vermelha para chamar atenção */
+    box-shadow: 0 0 5px rgba(239, 68, 68, 0.3); /* Brilho vermelho de fundo */
+}
+
+/* 3. O que acontece quando ele é MARCADO (Checked) */
+.custom-checkbox:checked {
+    background-color: #ef4444; /* Fundo preenche de vermelho */
+    border-color: #ef4444;
+}
+
+/* 4. Desenhando o "Visto" (Check) com CSS puro por cima da caixa vermelha */
+.custom-checkbox:checked::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 7px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg); /* Gira a linha para virar um "V" */
+}
+
+/* 5. Estilo do Label (Texto) para ser clicável junto com a caixa */
+.checkbox-group label {
+    cursor: pointer; /* O mouse vira 'mãozinha' também no texto */
+    user-select: none; /* Evita que o texto fique azul se o mecânico clicar rápido duas vezes */
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px; /* Espaço entre o ícone do triângulo e o texto */
+}
+
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+input:focus, 
+select:focus, 
+textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.readonly-field {
+    background-color: #f1f5f9 !important;
+    color: #64748b;
+    cursor: not-allowed;
+    border-color: #e2e8f0 !important;
+}
+
+.inline {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* Botões Base */
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+button {
+    font-family: var(--font);
+    font-size: 14px;
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-primary { background: var(--header-maas); color: #fff; }
+.btn-primary:hover { background: #112a34; }
+.btn-success { background: var(--success); color: #fff; }
+.btn-success:hover { background: #15803d; }
+.btn-secondary { background: #e2e8f0; color: #1e293b; }
+.btn-secondary:hover { background: #cbd5e1; }
+.btn-ghost { background: transparent; color: #1e293b; border: 1px solid #cbd5e1; }
+.btn-ghost:hover { background: #0373e2; color: white; }
+
+.btn-small {
+    padding: 8px 14px;
+    font-size: 16px;
+    color: white;
+    border-radius: 6px;
+    margin-bottom: 4px;
+}
+.btn-small:hover { background: #16a34a; border-color: #000000; }
+
+.btn-icon {
+    padding: 5px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-outline-dark { background-color: #F2ECDE; color: black; border: 1px solid #183B48; }
+.btn-outline-dark:hover { background-color: #183B48; color: white; }
+
+.btn-outline-primary { border: 1px solid #005a9d; color: #005a9d; background: white; }
+.btn-outline-primary:hover { background-color: #005a9d; color: white; }
+
+/* ========================================== */
+/* SEÇÃO 1: REGISTRO DA O.S                   */
+/* ========================================== */
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.badge-gray { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+.badge-blue { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+
+/* ========================================== */
+/* SEÇÃO 4: ENCAMINHAMENTOS (TABELAS)         */
+/* ========================================== */
+.table-wrapper {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    overflow-x: auto; /* Garante scroll interno */
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.table-maas {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+}
+
+.table-maas th { background: #f8fafc; padding: 12px; border-bottom: 2px solid #cbd5e1; color: #475569; }
+.table-maas td { padding: 12px; border-bottom: 1px solid #e2e8f0; }
+.table-maas tr:hover { background: #f1f5f9; }
+.table-historico th { font-size: 11px; }
+.table-historico tbody { font-size: 12px; }
+
+/* ========================================== */
+/* SEÇÃO 5: INSUMOS (PEÇAS, SERVIÇOS, M.O)    */
+/* ========================================== */
+.insumo-categories { background: #eee; padding: 10px; border-radius: 4px; border: 1px solid #ccc; }
+.btn-ghost.active { background-color: var(--laranja-maas) !important; color: white !important; font-weight: bold; }
+.insumo-form { background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0; }
+.row-rascunho { background-color: #ffffff !important; border-left: 4px solid #f59e0b; }
+.badge-pendente { font-size: 10px; background: #fef3c7; color: #92400e; padding: 2px 6px; border-radius: 4px; margin-left: 5px; font-weight: bold; border: 1px solid #fcd34d; }
+.btn-remove-rascunho { background: none; border: none; color: #ef4444; cursor: pointer; font-size: 18px; }
+.msg-warning { font-size: 11px; color: #b45309; margin-top: 8px; }
+
+/* ========================================== */
+/* SEÇÃO 6: ORÇAMENTOS E DOCUMENTOS           */
+/* ========================================== */
+.files-box { border: 1px dashed #cbd5e1; padding: 16px; border-radius: 8px; background: #f8fafc; }
+.file-input { width: 100%; padding: 8px 0; font-size: 13px; border: none; background: transparent; cursor: pointer; }
+.divider-sm { height: 1px; background: #e2e8f0; margin: 10px 0; border: none; }
+.divider { height: 1px; background: var(--border); margin: 20px 0; border: none; }
+
+/* ========================================== */
+/* COLUNA DIREITA: RESUMO DA O.S              */
+/* ========================================== */
+.summary { position: sticky; top: 24px; }
+.summary .row { display: flex; justify-content: space-between; margin: 12px 0; font-size: 14px; color: #475569; }
+.summary .total { font-weight: 800; font-size: 18px; color: var(--header-maas); border-top: 2px dashed var(--border); padding-top: 12px; }
+
+/* ========================================== */
+/* MODAIS (S.S PENDENTES E INSUMOS)           */
+/* ========================================== */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.7); display: flex; justify-content: center; align-items: center; z-index: 1000; backdrop-filter: blur(3px); }
+.modal-content { background: var(--card); width: 90%; max-width: 800px; border-radius: 12px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2); overflow: hidden; }
+.modal-header { background: var(--header-maas); color: #fff; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; }
+.modal-header-dark { background: #333; }
+.modal-header h3 { margin: 0; font-size: 16px; font-weight: 600; }
+.btn-close { background: transparent; border: none; color: #fff; font-size: 24px; cursor: pointer; transition: 0.2s; }
+.btn-close:hover { color: #ef4444; }
+.btn-close-dark { background: none; border: none; color: white; cursor: pointer; font-size: 20px; }
+.modal-body { padding: 20px; max-height: 60vh; overflow-y: auto; }
+.search-bar { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+.search-bar input { flex: 1; height: 30px; }
+.table-scroll-container { background: white; border: 1px solid #ccc; height: 300px; overflow-y: auto; overflow-x: auto; width: 100%; }
+.table-bordered th, .table-bordered td { border: 1px solid #aaa; }
+.table-bordered thead { position: sticky; top: 0; background: #d3e4f5; z-index: 10; }
+.modal-footer { margin-top: 15px; display: flex; justify-content: flex-end; gap: 10px; }
+
+/* ========================================== */
+/* RESPONSIVIDADE BLINDADA (A OPÇÃO NUCLEAR)  */
+/* ========================================== */
+
+@media (max-width: 768px) {
+    /* 1. MATA O VAZAMENTO GLOBAL */
+    html, body {
+        width: 100vw !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
+    }
+
+    /* 2. ESTRUTURA VIRA BLOCO (Não estica nunca) */
+    .container, .layout, main.stack, aside.summary {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .container {
+        padding: 10px !important;
+    }
+
+    /* 3. CARTÕES INDESTRUTÍVEIS */
+    .card {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 15px !important;
+        margin-bottom: 15px !important;
+        box-sizing: border-box !important;
+        overflow-x: hidden !important; /* Se a tabela tentar empurrar, o cartão corta as asas dela */
+    }
+
+    /* 4. MATA O GRID E EMPILHA AS COLUNAS */
+    .grid {
+        display: block !important;
+        width: 100% !important;
+    }
+
+    .col-2, .col-3, .col-4, .col-6, .col-8, .col-12 {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-bottom: 12px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 5. INPUTS COM BOTÕES AO LADO (Ex: Lupa e Botão +) */
+    .inline, .col-2 > div[style] {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        width: 100% !important;
+        gap: 8px !important;
+    }
+
+    .inline input, .col-2 > div[style] input {
+        flex: 1 !important;
+        min-width: 0 !important; /* O SEGREDO: Permite que o input encolha na tela do celular */
+    }
+
+    .inline button, .col-2 > div[style] button {
+        width: auto !important;
+        flex-shrink: 0 !important;
+    }
+
+    /* 6. CABEÇALHO CENTRALIZADO */
+    .header-maas {
+        display: block !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 15px !important;
+    }
+
+    .branding {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        width: 100% !important;
+        gap: 12px !important;
+    }
+
+    .btn-header-direito {
+        width: 100% !important;
+        margin: 10px 0 0 0 !important;
+        padding: 0 !important;
+    }
+
+    .btn-link-os {
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 7. ESMAGA OS INLINES REBELDES (Seção 4) */
+    #secEncaminhamento > div[style] {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 10px !important;
+    }
+
+    #secEncaminhamento h2 { margin-bottom: 0 !important; text-align: center !important; }
+
+    /* 8. TABELAS SEGURAS */
+    .table-wrapper {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    .table-maas {
+        min-width: 600px !important; /* A tabela é grande, mas o wrapper a segura */
+    }
+
+    /* 9. BOTÕES DO RODAPÉ */
+    .actions {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        gap: 10px !important;
+    }
+
+    .actions button {
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    .modal-content {
+        width: 95% !important;
+        margin: 10px auto !important;
+    }
+}
+
+
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    margin-block-end: auto;
+    border-top: 1px solid #e5e7eb;
+    color: #9ca3af;
+    font-size: 0.75rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    letter-spacing: 0.05rem;
+    background-color: #f9fafb;
+}
